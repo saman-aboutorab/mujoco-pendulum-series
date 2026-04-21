@@ -1,0 +1,38 @@
+<mujoco model="edu_pendulum">
+    <compiler angle="degree" coordinate="local" />
+    <option timestep="0.01" integrator="RK4" />
+
+
+    <default>
+        <geom rgba="0.1 0.5 0.8 1" friction="0.5 0.1 0.1" />
+    </default>
+
+
+    <worldbody>
+        <!-- A simple ground frame so you can see where the hinge is -->
+        <!-- <geom name="floor" type="plane" size="2 2 0.1" rgba="0.8 0.8 0.8 1"/> -->
+
+
+        <!-- Pendulum: a capsule 1.0 m long, hinged at the top (0,0,0) around z-axis -->
+        <body name="pendulum" pos="0 0 0">
+            <joint name="hinge" type="hinge" axis="0 0 1" limited="false" damping="0.01" />
+            <geom name="rod" type="capsule" fromto="0 0 0 0 0 -1.0" size="0.03" />
+            <site name="tip" pos="0 0 -1.0" size="0.04" rgba="1 0.4 0.2 1"/>
+        </body>
+    </worldbody>
+
+
+    <actuator>
+        <!-- torque motor on the hinge; gainprm=1 maps ctrl -> torque directly -->
+        <motor name="torque" joint="hinge" ctrlrange="-2 2" gear="1" />
+    </actuator>
+
+
+    <sensor>
+        <!-- joint position (angle, rad) and velocity (rad/s) -->
+        <jointpos name="q_sensor" joint="hinge" />
+        <jointvel name="qd_sensor" joint="hinge" />
+        <!-- control/actuator force readback (approx torque) -->
+        <actuatorfrc name="u_sensor" actuator="torque" />
+        </sensor>
+</mujoco>

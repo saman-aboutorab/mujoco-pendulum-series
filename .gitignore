@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv-mujoco/
+.venv/
+venv/
+
+# VS Code
+.vscode/
+
+# Generated logs / run outputs
+**/logs/*.csv
+
+# OS
+.DS_Store

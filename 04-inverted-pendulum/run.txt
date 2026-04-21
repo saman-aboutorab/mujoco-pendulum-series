@@ -1,0 +1,1 @@
+python run_pd_demo.py --render --realtime --slowmo 2.0 --fall-deg 110 --init-deg 30 --kp 8 --kd 1.0

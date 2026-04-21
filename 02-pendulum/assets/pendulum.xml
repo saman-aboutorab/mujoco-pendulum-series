@@ -1,0 +1,41 @@
+<mujoco model="pendulum">
+  <!-- Global sim options: dt and gravity -->
+  <option timestep="0.005" gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <!-- A light so things are visible -->
+    <light diffuse="1 1 1" pos="0 0 3"/>
+
+    <!-- Infinite floor plane (purely visual here) -->
+    <geom name="floor" type="plane" size="5 5 0.1" rgba="0.8 0.8 0.8 1"/>
+
+    <!-- Anchor at (0,0,1). Rod swings in the XZ plane about the Y-axis -->
+    <body name="rod_base" pos="0 0 1">
+      <!-- NOTE: angles are radians; -pi..pi is ~[-3.1416, 3.1416] -->
+      <joint name="hinge" type="hinge" axis="0 1 0" range="-3.1416 3.1416"/>
+
+      <!-- A 0.6 m long capsule rod going down from the base -->
+      <geom type="capsule" fromto="0 0 0  0 0 -0.6" size="0.04"
+            rgba="0.2 0.6 1 1" density="700"/>
+
+      <!-- The bob at the end of the rod -->
+      <body name="bob" pos="0 0 -0.6">
+        <geom type="sphere" size="0.08" rgba="1 0.3 0.3 1" density="1200"/>
+        <!-- Sensor attachment point on the bob -->
+        <site name="bob_site" pos="0 0 0" size="0.005"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- A simple torque motor on the hinge joint: tau = gear * ctrl -->
+  <actuator>
+    <motor name="m_hinge" joint="hinge" gear="1.0"/>
+  </actuator>
+
+  <!-- Sensors reading joint state and bob acceleration -->
+  <sensor>
+    <jointpos  name="qpos_hinge" joint="hinge"/>
+    <jointvel  name="qvel_hinge" joint="hinge"/>
+    <accelerometer name="acc_bob" site="bob_site"/>
+  </sensor>
+</mujoco>
